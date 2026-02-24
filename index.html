@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>CERVEZA BICENTENARIA · cultura e independencia</title>
     <!-- Sistema tipográfico profesional -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
             background-color: var(--bg);
             color: var(--paper);
             font-family: var(--font-inter);
-            font-size: 1.05rem;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
             line-height: 1.6;
             letter-spacing: 0.01em;
             overflow-x: hidden;
@@ -52,32 +52,32 @@
             --muted: #4B5563;
         }
 
-        /* Tipografía */
+        /* Tipografía responsive */
         h1 {
             font-family: var(--font-hero);
-            font-size: 5rem;
+            font-size: clamp(2.8rem, 8vw, 5rem);
             font-weight: 800;
             line-height: 1.1;
         }
 
         h2 {
             font-family: var(--font-hero);
-            font-size: 2.5rem;
+            font-size: clamp(2rem, 5vw, 2.5rem);
             font-weight: 700;
             line-height: 1.2;
         }
 
         h3 {
             font-family: var(--font-cinzel);
-            font-size: 1.6rem;
+            font-size: clamp(1.3rem, 3vw, 1.6rem);
             font-weight: 600;
         }
 
         .small-caps {
             font-family: var(--font-cinzel);
             text-transform: uppercase;
-            letter-spacing: 2px;
-            font-size: 0.9rem;
+            letter-spacing: clamp(1px, 1.5vw, 2px);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
             font-weight: 600;
         }
 
@@ -85,18 +85,18 @@
             font-family: var(--font-oswald);
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: clamp(0.5px, 1vw, 1px);
         }
 
         /* Layout */
         .container {
-            max-width: 1280px;
+            max-width: min(1280px, 90%);
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 clamp(1rem, 3vw, 2rem);
         }
 
         section {
-            padding: 6rem 0;
+            padding: clamp(3rem, 8vw, 6rem) 0;
             position: relative;
         }
 
@@ -131,14 +131,14 @@
             width: 100%;
             height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
-            margin: 3rem 0;
+            margin: clamp(2rem, 5vw, 3rem) 0;
         }
 
         .gold-line {
-            width: 80px;
+            width: clamp(60px, 10vw, 80px);
             height: 2px;
             background: var(--gold);
-            margin: 2rem 0;
+            margin: clamp(1.5rem, 3vw, 2rem) 0;
         }
 
         .gold-bottom {
@@ -146,17 +146,18 @@
             padding-bottom: 0.5rem;
         }
 
-        /* Botones */
+        /* Botones responsive */
         .btn-outline {
             background: transparent;
             border: 1px solid var(--gold);
             color: var(--gold);
-            padding: 0.75rem 2rem;
+            padding: 0.75rem clamp(1.5rem, 3vw, 2rem);
             font-family: var(--font-oswald);
-            font-size: 0.9rem;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
             letter-spacing: 2px;
             cursor: pointer;
             transition: var(--transition);
+            width: fit-content;
         }
 
         .btn-outline:hover {
@@ -168,12 +169,13 @@
             background: var(--red);
             color: var(--white);
             border: none;
-            padding: 1rem 2.5rem;
+            padding: 1rem clamp(2rem, 4vw, 2.5rem);
             font-family: var(--font-oswald);
-            font-size: 1rem;
+            font-size: clamp(0.9rem, 2vw, 1rem);
             letter-spacing: 2px;
             cursor: pointer;
             transition: var(--transition);
+            width: fit-content;
         }
 
         .btn-primary:hover {
@@ -182,7 +184,7 @@
             transform: translateY(-2px);
         }
 
-        /* Navbar */
+        /* Navbar responsive */
         .navbar {
             position: fixed;
             top: 0;
@@ -191,7 +193,7 @@
             background: rgba(5,7,11,0.9);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid rgba(212,175,55,0.15);
-            padding: 0.8rem 2rem;
+            padding: 0.8rem clamp(1rem, 3vw, 2rem);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -201,11 +203,11 @@
         .logo-container {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: clamp(6px, 2vw, 12px);
         }
 
         .logo-img {
-            height: 50px;
+            height: clamp(40px, 6vw, 50px);
             width: auto;
             object-fit: contain;
             transition: transform 0.3s ease;
@@ -217,9 +219,9 @@
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: clamp(1rem, 2vw, 2rem);
             font-family: var(--font-cinzel);
-            font-size: 0.85rem;
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
             letter-spacing: 1.5px;
         }
 
@@ -229,6 +231,7 @@
             transition: var(--transition);
             border-bottom: 1px solid transparent;
             padding-bottom: 0.2rem;
+            white-space: nowrap;
         }
 
         .nav-links a:hover {
@@ -239,14 +242,14 @@
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 1.5rem;
+            gap: clamp(1rem, 2vw, 1.5rem);
         }
 
         .theme-toggle {
             background: none;
             border: none;
             color: var(--gold);
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
             cursor: pointer;
         }
 
@@ -269,9 +272,10 @@
         /* Media frames */
         .media-frame {
             border: 1px solid var(--gold);
-            padding: 0.8rem;
+            padding: clamp(0.5rem, 1.5vw, 0.8rem);
             background: var(--bg-alt);
             box-shadow: 0 20px 30px -20px rgba(0,0,0,0.8);
+            width: 100%;
         }
 
         .media-frame img, .media-frame video {
@@ -289,7 +293,7 @@
         .feature-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
+            gap: clamp(1.5rem, 3vw, 2rem);
             margin-top: 3rem;
         }
 
@@ -299,40 +303,38 @@
             background: rgba(0,0,0,0.2);
         }
 
-        /* Galería */
         /* =========================
    GALERÍA VERTICAL PREMIUM
 ========================= */
 
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
     margin-top: 2rem;
 }
 
 /* Formato vertical tipo botella */
 .gallery-item {
     position: relative;
-    aspect-ratio: 3 / 4; /* vertical elegante */
+    aspect-ratio: 3 / 4;
     overflow: hidden;
     border: 2px solid var(--gold);
     background: var(--bg-alt);
     cursor: pointer;
     transition: transform 0.4s ease, box-shadow 0.4s ease;
+    width: 100%;
 }
 
-/* Imagen completa sin cortar */
 .gallery-item img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* NO recorta la botella */
-    object-position: center bottom; /* enfoca botella */
+    object-fit: contain;
+    object-position: center bottom;
     padding: 10px;
     transition: transform 0.6s ease;
 }
 
-/* Hover elegante */
 .gallery-item:hover {
     transform: translateY(-6px);
     box-shadow: 0 20px 40px rgba(0,0,0,0.5);
@@ -342,7 +344,6 @@
     transform: scale(1.05);
 }
 
-/* Caption mejorado */
 .gallery-caption {
     position: absolute;
     bottom: 0;
@@ -350,10 +351,10 @@
     right: 0;
     background: linear-gradient(transparent, rgba(5,7,11,0.95));
     color: var(--white);
-    padding: 1rem;
+    padding: clamp(0.75rem, 2vw, 1rem);
     transform: translateY(100%);
     transition: transform 0.4s ease;
-    font-size: 0.85rem;
+    font-size: clamp(0.7rem, 1.8vw, 0.85rem);
     font-family: var(--font-cinzel);
     letter-spacing: 1px;
 }
@@ -361,13 +362,95 @@
 .gallery-item:hover .gallery-caption {
     transform: translateY(0);
 }
+
+/* =========================
+   SECCIÓN CENTRAL ANDINA (RESPONSIVE)
+========================= */
+
+.product-center-section {
+    background: linear-gradient(180deg, #9E1F28 0%, #7A141A 100%);
+    padding: clamp(4rem, 8vw, 12rem) clamp(1rem, 3vw, 2rem);
+}
+
+.product-center-container {
+    max-width: min(1400px, 95%);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr minmax(200px, 500px) 1fr;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 3rem);
+}
+
+.product-center-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-center-image img {
+    max-height: min(70vh, 820px);
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 70px 100px rgba(0,0,0,0.7));
+}
+
+.product-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #F5E7C5;
+}
+
+.side-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    letter-spacing: 4px;
+    margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    text-align: center;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: clamp(2rem, 4vw, 4rem);
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.stat-number {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.side-list {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+.side-list li {
+    margin-bottom: clamp(0.8rem, 1.5vw, 1.2rem);
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    letter-spacing: 1px;
+}
+
 /* =========================
    FOOTER LIMPIO PREMIUM
 ========================= */
 
 .footer {
     background: var(--bg-alt);
-    padding: 3.5rem 2rem 1.5rem;
+    padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem) 1.5rem;
     border-top: 1px solid var(--gold);
 }
 
@@ -376,30 +459,36 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 2rem;
+    gap: clamp(1.5rem, 4vw, 2rem);
 }
 
-/* Logo SIN fondo */
+.footer-brand {
+    flex: 1 1 200px;
+}
+
 .footer-logo {
-    height: 75px;
+    height: clamp(60px, 8vw, 75px);
     display: block;
+    margin-bottom: 1rem;
 }
 
 .footer-text {
     margin-top: 1rem;
-    font-size: 0.9rem;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
     color: var(--muted);
+    max-width: 300px;
 }
 
-/* Redes */
 .footer-social {
     display: flex;
-    gap: 1.5rem;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    flex-wrap: wrap;
+    justify-content: center;
 }
 
 .footer-social a {
-    width: 42px;
-    height: 42px;
+    width: clamp(36px, 6vw, 42px);
+    height: clamp(36px, 6vw, 42px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -409,8 +498,8 @@
 }
 
 .footer-social svg {
-    width: 20px;
-    height: 20px;
+    width: clamp(16px, 3vw, 20px);
+    height: clamp(16px, 3vw, 20px);
     fill: var(--paper);
     transition: var(--transition);
 }
@@ -424,15 +513,15 @@
     fill: var(--bg);
 }
 
-/* Parte inferior */
 .footer-bottom {
-    margin-top: 2.5rem;
-    padding-top: 1.2rem;
+    margin-top: clamp(2rem, 4vw, 2.5rem);
+    padding-top: clamp(1rem, 2vw, 1.2rem);
     border-top: 1px solid rgba(212,175,55,0.2);
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
-    font-size: 0.85rem;
+    gap: 1rem;
+    font-size: clamp(0.75rem, 1.8vw, 0.85rem);
     color: var(--muted);
 }
 
@@ -441,337 +530,354 @@
     letter-spacing: 1px;
 }
 
-.product-center-section {
-    background: #8E1F25; /* rojo profundo elegante */
-    padding: 8rem 2rem;
+/* Carrusel */
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+    min-height: min(500px, 60vh);
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.6s ease;
+}
+
+.carousel-slide {
+    flex: 0 0 100%;
     position: relative;
 }
 
-.product-center-container {
-    max-width: 1300px;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 4rem;
+.carousel-slide img {
+    width: 100%;
+    height: min(500px, 60vh);
+    object-fit: cover;
 }
 
-/* =========================
-   SECCIÓN CENTRAL ANDINA
-========================= */
-
-.product-center-section {
-    background: linear-gradient(180deg, #9E1F28 0%, #7A141A 100%);
-    padding: 12rem 2rem;
+.carousel-caption {
+    position: absolute;
+    bottom: clamp(2rem, 5vw, 4rem);
+    left: clamp(1rem, 3vw, 4rem);
+    right: clamp(1rem, 3vw, 4rem);
+    background: linear-gradient(90deg, rgba(5,7,11,0.85), rgba(5,7,11,0.6));
+    padding: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 3rem);
+    border-left: 4px solid var(--gold);
 }
 
-.product-center-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 500px 1fr;
-    align-items: center;
-    gap: 3rem;
+.carousel-caption p {
+    font-family: var(--font-cinzel);
+    font-size: clamp(1.2rem, 4vw, 2rem);
+    color: var(--white);
 }
 
-/* =========================
-   BOTELLA CENTRO
-========================= */
-
-.product-center-image {
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(5,7,11,0.7);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: clamp(40px, 6vw, 50px);
+    height: clamp(40px, 6vw, 50px);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 10;
     display: flex;
-    justify-content: center;
     align-items: center;
-}
-
-.product-center-image img {
-    max-height: 820px;
-    width: auto;
-    display: block;
-    margin: 0 auto;
-    filter: drop-shadow(0 70px 100px rgba(0,0,0,0.7));
-}
-
-/* =========================
-   LADOS
-========================= */
-
-.product-side {
-    display: flex;
-    flex-direction: column;
     justify-content: center;
-    color: #F5E7C5;
 }
 
-/* TÍTULOS GRANDES Y PROPORCIONADOS */
-
-.side-title {
-    font-family: 'Cinzel', serif;
-    font-size: clamp(2.4rem, 3vw, 3rem);
-    letter-spacing: 4px;
-    margin-bottom: 2.5rem;
-    text-align: center;
+.carousel-nav:hover {
+    background: var(--gold);
+    color: var(--bg);
 }
 
-/* ESTADÍSTICAS */
+.carousel-prev { left: clamp(0.5rem, 2vw, 1rem); }
+.carousel-next { right: clamp(0.5rem, 2vw, 1rem); }
 
-.stats {
+.carousel-indicators {
+    position: absolute;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
+    gap: 0.5rem;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+}
+
+.indicator.active {
+    background: var(--gold);
+    transform: scale(1.3);
+}
+
+/* Modal Lightbox */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,7,11,0.97);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
     justify-content: center;
-    gap: 4rem;
-    margin-bottom: 3rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
 }
 
-.stat-number {
-    font-size: 4.5rem;
-    font-weight: 700;
-    line-height: 1;
-    text-align: center;
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
 }
 
-.stat-label {
-    font-size: 0.85rem;
-    letter-spacing: 3px;
-    text-align: center;
+.modal-content {
+    max-width: 95vw;
+    max-height: 95vh;
+    position: relative;
+    border: 2px solid var(--gold);
+    background: var(--bg);
 }
 
-/* LISTA */
-
-.side-list {
-    list-style: none;
-    padding: 0;
-    text-align: center;
+.modal-content img {
+    max-height: 85vh;
+    max-width: 85vw;
+    object-fit: contain;
 }
 
-.side-list li {
-    margin-bottom: 1.2rem;
-    font-size: 1.05rem;
-    letter-spacing: 1px;
+.modal-close {
+    position: absolute;
+    top: clamp(-2rem, -3vw, -1.5rem);
+    right: clamp(-2rem, -3vw, -1.5rem);
+    background: var(--red);
+    border: none;
+    color: white;
+    width: clamp(35px, 5vw, 40px);
+    height: clamp(35px, 5vw, 40px);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    border-radius: 50%;
+    cursor: pointer;
 }
-        /* Carrusel */
-        .carousel-container {
-            position: relative;
-            overflow: hidden;
-            min-height: 500px;
-        }
 
-        .carousel-track {
-            display: flex;
-            transition: transform 0.6s ease;
-        }
+.modal-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(5,7,11,0.8);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    width: clamp(40px, 6vw, 50px);
+    height: clamp(40px, 6vw, 50px);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    cursor: pointer;
+}
 
-        .carousel-slide {
-            flex: 0 0 100%;
-            position: relative;
-        }
+.modal-prev { left: 1rem; }
+.modal-next { right: 1rem; }
 
-        .carousel-slide img {
-            width: 100%;
-            height: 500px;
-            object-fit: cover;
-        }
+/* Stepper */
+.stepper {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--gold);
+    background: var(--bg-alt);
+}
 
-        .carousel-caption {
-            position: absolute;
-            bottom: 4rem;
-            left: 4rem;
-            right: 4rem;
-            background: linear-gradient(90deg, rgba(5,7,11,0.85), rgba(5,7,11,0.6));
-            padding: 2rem 3rem;
-            border-left: 4px solid var(--gold);
-        }
+.stepper button {
+    width: clamp(35px, 5vw, 40px);
+    height: clamp(35px, 5vw, 40px);
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    cursor: pointer;
+}
 
-        .carousel-caption p {
-            font-family: var(--font-cinzel);
-            font-size: 2rem;
-            color: var(--white);
-        }
+.stepper span {
+    padding: 0 clamp(1rem, 2.5vw, 1.5rem);
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    color: var(--white);
+}
 
-        .carousel-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(5,7,11,0.7);
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            width: 50px;
-            height: 50px;
-            font-size: 2rem;
-            cursor: pointer;
-            transition: var(--transition);
-            z-index: 10;
-        }
+/* Responsive breakpoints */
+@media (max-width: 1024px) {
+    .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .product-center-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .product-center-image img {
+        max-height: 500px;
+    }
+    
+    .product-side {
+        text-align: center;
+    }
+}
 
-        .carousel-nav:hover {
-            background: var(--gold);
-            color: var(--bg);
-        }
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        border-bottom: 1px solid var(--gold);
+    }
+    
+    .nav-links a {
+        white-space: normal;
+    }
+    
+    .hamburger {
+        display: flex;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .carousel-caption p {
+        font-size: 1.2rem;
+    }
+    
+    .carousel-caption {
+        padding: 1rem;
+    }
+    
+    .footer-wrapper {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .footer-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .footer-text {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    section {
+        padding: 4rem 0;
+    }
+    
+    .product-center-image img {
+        max-height: 400px;
+    }
+    
+    .stats {
+        gap: 2rem;
+    }
+}
 
-        .carousel-prev { left: 1rem; }
-        .carousel-next { right: 1rem; }
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .carousel-caption p {
+        font-size: 1rem;
+    }
+    
+    .btn-primary, .btn-outline {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .stepper {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .product-center-image img {
+        max-height: 350px;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+    }
+}
 
-        .carousel-indicators {
-            position: absolute;
-            bottom: 1rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 0.5rem;
-        }
+/* Utilidades responsive */
+@media (max-width: 360px) {
+    .logo-img {
+        height: 35px;
+    }
+    
+    .nav-actions {
+        gap: 0.5rem;
+    }
+    
+    .product-center-section {
+        padding: 3rem 1rem;
+    }
+}
 
-        .indicator {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: var(--paper);
-            border: 1px solid var(--gold);
-            cursor: pointer;
-        }
+/* Hero grid responsive */
+@media (max-width: 768px) {
+    #inicio > .container > div {
+        grid-template-columns: 1fr !important;
+    }
+    
+    #historia > .container > div,
+    #botella > .container > div {
+        grid-template-columns: 1fr !important;
+        gap: 2rem !important;
+    }
+}
 
-        .indicator.active {
-            background: var(--gold);
-            transform: scale(1.3);
-        }
-
-        /* Modal Lightbox */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(5,7,11,0.97);
-            backdrop-filter: blur(10px);
-            z-index: 2000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-        }
-
-        .modal-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .modal-content {
-            max-width: 90vw;
-            max-height: 90vh;
-            position: relative;
-            border: 2px solid var(--gold);
-            background: var(--bg);
-        }
-
-        .modal-content img {
-            max-height: 80vh;
-            max-width: 80vw;
-            object-fit: contain;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: -1.5rem;
-            right: -1.5rem;
-            background: var(--red);
-            border: none;
-            color: white;
-            width: 40px;
-            height: 40px;
-            font-size: 1.5rem;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .modal-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            background: rgba(5,7,11,0.8);
-            border: 1px solid var(--gold);
-            color: var(--gold);
-            width: 50px;
-            height: 50px;
-            font-size: 2rem;
-            cursor: pointer;
-        }
-
-        .modal-prev { left: 1rem; }
-        .modal-next { right: 1rem; }
-
-        /* Stepper */
-        .stepper {
-            display: inline-flex;
-            align-items: center;
-            border: 1px solid var(--gold);
-            background: var(--bg-alt);
-        }
-
-        .stepper button {
-            width: 40px;
-            height: 40px;
-            background: none;
-            border: none;
-            color: var(--gold);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        .stepper span {
-            padding: 0 1.5rem;
-            font-size: 1.2rem;
-            color: var(--white);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-alt);
-            padding: 4rem 2rem 2rem;
-            border-top: 1px solid var(--gold);
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .social-icons svg {
-            width: 24px;
-            height: 24px;
-            fill: var(--paper);
-            transition: var(--transition);
-        }
-
-        .social-icons a:hover svg {
-            fill: var(--gold);
-            transform: translateY(-3px);
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            h1 { font-size: 4rem; }
-            .gallery-grid { grid-template-columns: repeat(3,1fr); }
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 3rem; }
-            .nav-links { display: none; }
-            .hamburger { display: flex; }
-            .gallery-grid { grid-template-columns: repeat(2,1fr); }
-            .carousel-caption p { font-size: 1.4rem; }
-            .carousel-caption { left: 1rem; right: 1rem; padding: 1rem; }
-        }
-
-        @media (max-width: 480px) {
-            h1 { font-size: 2.2rem; }
-            .container { padding: 0 1rem; }
-            .gallery-grid { grid-template-columns: 1fr; }
-        }
+/* Ajustes para pantallas muy grandes */
+@media (min-width: 2000px) {
+    .container {
+        max-width: 1600px;
+    }
+    
+    h1 {
+        font-size: 6rem;
+    }
+}
     </style>
 </head>
 <body>
     <!-- NAVBAR INSTITUCIONAL -->
     <nav class="navbar">
         <div class="logo-container">
-            <img src="BICENTENARIA ETIQUETA 2.png" alt="Logo CERVEZA BICENTENARIA" class="logo-img">
+            <img src="BICENTENARIA ETIQUETA 2.png" alt="Logo CERVEZA BICENTENARIA" class="logo-img" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%2280%22%3E%3Crect%20fill%3D%22%23C8102E%22%20width%3D%22200%22%20height%3D%2280%22%2F%3E%3Ctext%20fill%3D%22%23D4AF37%22%20x%3D%2230%22%20y%3D%2255%22%20font-size%3D%2240%22%20font-family%3D%22Georgia%22%3EBICEN%3C%2Ftext%3E%3C%2Fsvg%3E'">
         </div>
         <div class="nav-links">
             <a href="#inicio">Inicio</a>
@@ -800,13 +906,13 @@
                     <div>
                         <div class="small-caps" style="color: var(--gold); margin-bottom: 1rem;">Ayacucho · cuna de la independencia</div>
                         <h1>CERVEZA<br>BICENTENARIA</h1>
-                        <p class="oswald" style="font-size: 2rem; color: var(--gold); margin: 1rem 0;">“Tómala con libertad”</p>
+                        <p class="oswald" style="font-size: clamp(1.5rem, 4vw, 2rem); color: var(--gold); margin: 1rem 0;">“Tómala con libertad”</p>
                         <div class="gold-line"></div>
-                        <p style="font-size: 1.2rem;">BICENTENARIA nace para conmemorar 200 años de independencia del Perú, lograda en la Batalla de Ayacucho. No es solo una cerveza. Es un brindis por la libertad, la historia y la amistad.</p>
-                        <p class="oswald" style="color: var(--red); margin-top: 2rem; font-size: 1.2rem;">“Patriotismo que se brinda, no que se recita.”</p>
+                        <p style="font-size: clamp(1rem, 2.5vw, 1.2rem);">BICENTENARIA nace para conmemorar 200 años de independencia del Perú, lograda en la Batalla de Ayacucho. No es solo una cerveza. Es un brindis por la libertad, la historia y la amistad.</p>
+                        <p class="oswald" style="color: var(--red); margin-top: 2rem; font-size: clamp(1rem, 2.5vw, 1.2rem);">“Patriotismo que se brinda, no que se recita.”</p>
                     </div>
                     <div class="media-frame media-frame--hero">
-                        <img src="aya.jpg" alt="Hero Ayacucho">
+                        <img src="aya.jpg" alt="Hero Ayacucho" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22600%22%20height%3D%22800%22%3E%3Crect%20fill%3D%22%231E4E8C%22%20width%3D%22600%22%20height%3D%22800%22%2F%3E%3Ctext%20fill%3D%22%23D4AF37%22%20x%3D%22100%22%20y%3D%22400%22%20font-size%3D%2240%22%3EAyacucho%3C%2Ftext%3E%3C%2Fsvg%3E'">
                     </div>
                 </div>
             </div>
@@ -826,7 +932,7 @@
                         <p class="small-caps">Público: 18–50 · universitarios · amantes del arte</p>
                     </div>
                     <div class="media-frame">
-                        <img src="qu.jpg" alt="Batalla de Ayacucho">
+                        <img src="qu.jpg" alt="Batalla de Ayacucho" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22400%22%3E%3Crect%20fill%3D%22%23C8102E%22%20width%3D%22500%22%20height%3D%22400%22%2F%3E%3Ctext%20fill%3D%22%23D4AF37%22%20x%3D%22150%22%20y%3D%22200%22%20font-size%3D%2240%22%3EBatalla%3C%2Ftext%3E%3C%2Fsvg%3E'">
                     </div>
                 </div>
             </div>
@@ -847,52 +953,44 @@
 
         <!-- BOTELLA ARTÍSTICA -->
         <section class="product-center-section">
-
-    <div class="product-center-container">
-
-        <!-- IZQUIERDA -->
-        <div class="product-side left">
-            <h3 class="side-title">PROPIEDADES</h3>
-
-            <div class="stats">
-                <div>
-                    <span class="stat-number">5.0</span>
-                    <span class="stat-label">ABV</span>
+            <div class="product-center-container">
+                <!-- IZQUIERDA -->
+                <div class="product-side left">
+                    <h3 class="side-title">PROPIEDADES</h3>
+                    <div class="stats">
+                        <div>
+                            <span class="stat-number">5.0</span>
+                            <span class="stat-label">ABV</span>
+                        </div>
+                        <div>
+                            <span class="stat-number">20</span>
+                            <span class="stat-label">IBU</span>
+                        </div>
+                    </div>
+                    <ul class="side-list">
+                        <li>100% malta seleccionada</li>
+                        <li>Fermentación controlada</li>
+                        <li>Perfil equilibrado</li>
+                    </ul>
                 </div>
 
-                <div>
-                    <span class="stat-number">20</span>
-                    <span class="stat-label">IBU</span>
+                <!-- CENTRO (BOTELLA) -->
+                <div class="product-center-image">
+                    <img src="bo.png" alt="Botella Bicentenaria" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22800%22%3E%3Crect%20fill%3D%22%231E4E8C%22%20width%3D%22400%22%20height%3D%22800%22%2F%3E%3Ctext%20fill%3D%22%23D4AF37%22%20x%3D%2270%22%20y%3D%22400%22%20font-size%3D%2260%22%20font-family%3D%22Georgia%22%3EBICEN%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                </div>
+
+                <!-- DERECHA -->
+                <div class="product-side right">
+                    <h3 class="side-title">INGREDIENTES</h3>
+                    <ul class="side-list">
+                        <li>Agua pura</li>
+                        <li>Malta premium</li>
+                        <li>Lúpulo seleccionado</li>
+                        <li>Levadura natural</li>
+                    </ul>
                 </div>
             </div>
-
-            <ul class="side-list">
-                <li>100% malta seleccionada</li>
-                <li>Fermentación controlada</li>
-                <li>Perfil equilibrado</li>
-            </ul>
-        </div>
-
-        <!-- CENTRO (BOTELLA) -->
-        <div class="product-center-image">
-            <img src="bo.png" alt="Botella Bicentenaria">
-        </div>
-
-        <!-- DERECHA -->
-        <div class="product-side right">
-            <h3 class="side-title">INGREDIENTES</h3>
-
-            <ul class="side-list">
-                <li>Agua pura</li>
-                <li>Malta premium</li>
-                <li>Lúpulo seleccionado</li>
-                <li>Levadura natural</li>
-            </ul>
-        </div>
-
-    </div>
-
-</section>
+        </section>
 
         <!-- MISIÓN -->
         <section id="mision" class="texture-overlay">
@@ -923,15 +1021,15 @@
             <div class="carousel-container" id="carouselContainer">
                 <div class="carousel-track" id="carouselTrack">
                     <div class="carousel-slide">
-                        <img src="https://images.pexels.com/photos/14559395/pexels-photo-14559395.jpeg" alt="1824">
+                        <img src="https://images.pexels.com/photos/14559395/pexels-photo-14559395.jpeg" alt="1824" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22600%22%3E%3Crect%20fill%3D%22%23C8102E%22%20width%3D%221200%22%20height%3D%22600%22%2F%3E%3Ctext%20fill%3D%22%23D4AF37%22%20x%3D%22400%22%20y%3D%22300%22%20font-size%3D%2280%22%3E1824%3C%2Ftext%3E%3C%2Fsvg%3E'">
                         <div class="carousel-caption"><p>"Ayacucho: la libertad se ganó con coraje"</p></div>
                     </div>
                     <div class="carousel-slide">
-                        <img src="https://images.pexels.com/photos/27392066/pexels-photo-27392066.jpeg" alt="Sucre">
-                        <div class="carousel-caption"><p>"-------"</p></div>
+                        <img src="https://images.pexels.com/photos/27392066/pexels-photo-27392066.jpeg" alt="Sucre" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22600%22%3E%3Crect%20fill%3D%22%231E4E8C%22%20width%3D%221200%22%20height%3D%22600%22%2F%3E%3Ctext%20fill%3D%22%23D4AF37%22%20x%3D%22400%22%20y%3D%22300%22%20font-size%3D%2280%22%3ESUCRE%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                        <div class="carousel-caption"><p>"El sueño de Bolívar se hizo realidad"</p></div>
                     </div>
                     <div class="carousel-slide">
-                        <img src="https://images.pexels.com/photos/5537785/pexels-photo-5537785.jpeg" alt="Brindis">
+                        <img src="https://images.pexels.com/photos/5537785/pexels-photo-5537785.jpeg" alt="Brindis" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%22600%22%3E%3Crect%20fill%3D%22%23D4AF37%22%20width%3D%221200%22%20height%3D%22600%22%2F%3E%3Ctext%20fill%3D%22%23C8102E%22%20x%3D%22400%22%20y%3D%22300%22%20font-size%3D%2280%22%3EBRINDIS%3C%2Ftext%3E%3C%2Fsvg%3E'">
                         <div class="carousel-caption"><p>"200 años de historia compartida"</p></div>
                     </div>
                 </div>
@@ -945,15 +1043,15 @@
         <section id="precio" class="texture-overlay">
             <div class="container" style="text-align: center;">
                 <div class="small-caps" style="color: var(--gold);">el brindis final</div>
-                <h1 style="font-size: 6rem; color: var(--red); margin: 1rem 0;">S/ 15.00</h1>
-                <p class="oswald" style="color: var(--gold); font-size: 1.2rem;">Artesanal–cultural, accesible con valor simbólico</p>
+                <h1 style="font-size: clamp(3rem, 10vw, 6rem); color: var(--red); margin: 1rem 0;">S/ 15.00</h1>
+                <p class="oswald" style="color: var(--gold); font-size: clamp(1rem, 2.5vw, 1.2rem);">Artesanal–cultural, accesible con valor simbólico</p>
                 <div style="margin: 3rem 0;">
                     <div class="stepper" id="stepper">
                         <button id="decrement">−</button>
                         <span id="quantity">1</span>
                         <button id="increment">+</button>
                     </div>
-                    <p style="margin-top: 2rem; font-size: 2rem;">Total: S/<span id="total">15.00</span></p>
+                    <p style="margin-top: 2rem; font-size: clamp(1.5rem, 4vw, 2rem);">Total: S/<span id="total">15.00</span></p>
                     <button class="btn-primary" id="reserveBtn" style="margin-top: 2rem;">RESERVAR ( +18 )</button>
                 </div>
             </div>
@@ -962,50 +1060,48 @@
 
     <!-- FOOTER INSTITUCIONAL -->
     <footer id="contacto" class="footer">
-    <div class="container footer-wrapper">
+        <div class="container footer-wrapper">
+            <!-- Logo -->
+            <div class="footer-brand">
+                <img src="BICENTENARIA ETIQUETA 2.png" alt="Logo BICENTENARIA" class="footer-logo" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%2280%22%3E%3Crect%20fill%3D%22%23C8102E%22%20width%3D%22200%22%20height%3D%2280%22%2F%3E%3Ctext%20fill%3D%22%23D4AF37%22%20x%3D%2230%22%20y%3D%2255%22%20font-size%3D%2240%22%20font-family%3D%22Georgia%22%3EBICEN%3C%2Ftext%3E%3C%2Fsvg%3E'">
+                <p class="footer-text">
+                    Cerveza artesanal inspirada en la Batalla de Ayacucho.
+                </p>
+            </div>
 
-        <!-- Logo -->
-        <div class="footer-brand">
-            <img src="BICENTENARIA ETIQUETA 2.png" alt="Logo BICENTENARIA" class="footer-logo">
-            <p class="footer-text">
-                Cerveza artesanal inspirada en la Batalla de Ayacucho.
-            </p>
+            <!-- Redes -->
+            <div class="footer-social">
+                <a href="https://instagram.com/bicentenaria" target="_blank" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5.3A4.7 4.7 0 1112 17a4.7 4.7 0 010-9.7zm0 7.7a3 3 0 100-6 3 3 0 000 6zm4.8-8.8a1.1 1.1 0 110-2.2 1.1 1.1 0 010 2.2z"/>
+                    </svg>
+                </a>
+
+                <a href="https://facebook.com/bicentenaria" target="_blank" aria-label="Facebook">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M13.5 22v-9h3l.5-3h-3.5V8.5c0-.9.3-1.5 1.7-1.5H17V4.2c-.3 0-1.3-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.6V10H7v3h3v9h3.5z"/>
+                    </svg>
+                </a>
+
+                <a href="https://tiktok.com/@bicentenaria" target="_blank" aria-label="TikTok">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M16 3a5 5 0 002 3v3a8 8 0 01-5-2v6.5a4.5 4.5 0 11-4-4.5v3a1.5 1.5 0 101 1.5V3h6z"/>
+                    </svg>
+                </a>
+
+                <a href="https://youtube.com/bicentenaria" target="_blank" aria-label="YouTube">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21.5 7.2a2.5 2.5 0 00-1.7-1.8C18 5 12 5 12 5s-6 0-7.8.4A2.5 2.5 0 002.5 7.2 26 26 0 002 12a26 26 0 00.5 4.8 2.5 2.5 0 001.7 1.8C6 19 12 19 12 19s6 0 7.8-.4a2.5 2.5 0 001.7-1.8A26 26 0 0022 12a26 26 0 00-.5-4.8zM10 15V9l5 3-5 3z"/>
+                    </svg>
+                </a>
+            </div>
         </div>
 
-        <!-- Redes -->
-        <div class="footer-social">
-            <a href="https://instagram.com/bicentenaria" target="_blank" aria-label="Instagram">
-                <svg viewBox="0 0 24 24">
-                    <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5.3A4.7 4.7 0 1112 17a4.7 4.7 0 010-9.7zm0 7.7a3 3 0 100-6 3 3 0 000 6zm4.8-8.8a1.1 1.1 0 110-2.2 1.1 1.1 0 010 2.2z"/>
-                </svg>
-            </a>
-
-            <a href="https://facebook.com/bicentenaria" target="_blank" aria-label="Facebook">
-                <svg viewBox="0 0 24 24">
-                    <path d="M13.5 22v-9h3l.5-3h-3.5V8.5c0-.9.3-1.5 1.7-1.5H17V4.2c-.3 0-1.3-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.6V10H7v3h3v9h3.5z"/>
-                </svg>
-            </a>
-
-            <a href="https://tiktok.com/@bicentenaria" target="_blank" aria-label="TikTok">
-                <svg viewBox="0 0 24 24">
-                    <path d="M16 3a5 5 0 002 3v3a8 8 0 01-5-2v6.5a4.5 4.5 0 11-4-4.5v3a1.5 1.5 0 101 1.5V3h6z"/>
-                </svg>
-            </a>
-
-            <a href="https://youtube.com/bicentenaria" target="_blank" aria-label="YouTube">
-                <svg viewBox="0 0 24 24">
-                    <path d="M21.5 7.2a2.5 2.5 0 00-1.7-1.8C18 5 12 5 12 5s-6 0-7.8.4A2.5 2.5 0 002.5 7.2 26 26 0 002 12a26 26 0 00.5 4.8 2.5 2.5 0 001.7 1.8C6 19 12 19 12 19s6 0 7.8-.4a2.5 2.5 0 001.7-1.8A26 26 0 0022 12a26 26 0 00-.5-4.8zM10 15V9l5 3-5 3z"/>
-                </svg>
-            </a>
+        <div class="footer-bottom">
+            <p class="consumo">Consumo responsable 18+</p>
+            <p>© 2024 Cerveza BICENTENARIA · Ayacucho, Perú</p>
         </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p class="consumo">Consumo responsable 18+</p>
-        <p>© 2024 Cerveza BICENTENARIA · Ayacucho, Perú</p>
-    </div>
-</footer>
+    </footer>
 
     <!-- MODALES -->
     <div class="modal-overlay" id="lightboxModal">
@@ -1018,7 +1114,7 @@
     </div>
 
     <div class="modal-overlay" id="reserveModal">
-        <div class="modal-content" style="padding: 2rem; max-width: 400px;">
+        <div class="modal-content" style="padding: 2rem; max-width: min(400px, 90%);">
             <h3 style="color: var(--gold);">Confirmar reserva</h3>
             <p style="margin: 1rem 0;">Debes ser mayor de 18 años.</p>
             <form id="reserveForm">
@@ -1069,16 +1165,8 @@
 
             const GalleryLightbox = {
                 images: [
-                    'image.jpg',
-                    'image.jpg',
-                    'image.jpg',
-                    'image.jpg',
-                    'image.jpg',
-                    'image.jpg',
-                    'image.jpg',
-                    'image.jpg',
-                    'image.jpg',
-                    'image.jpg'
+                    'image.jpg', 'image.jpg', 'image.jpg', 'image.jpg', 'image.jpg',
+                    'image.jpg', 'image.jpg', 'image.jpg', 'image.jpg', 'image.jpg'
                 ],
                 currentIndex: 0,
                 init() {
@@ -1086,7 +1174,7 @@
                     this.images.forEach((src, i) => {
                         const item = document.createElement('div');
                         item.className = 'gallery-item';
-                        item.innerHTML = `<img src="${src}" alt="Galería ${i+1}"><div class="gallery-caption">Pieza ${i+1} · Edición Bicentenario</div>`;
+                        item.innerHTML = `<img src="${src}" alt="Galería ${i+1}" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22400%22%3E%3Crect%20fill%3D%22%23${Math.floor(Math.random()*16777215).toString(16)}%22%20width%3D%22300%22%20height%3D%22400%22%2F%3E%3Ctext%20fill%3D%22%23D4AF37%22%20x%3D%22120%22%20y%3D%22200%22%20font-size%3D%2240%22%3E${i+1}%3C%2Ftext%3E%3C%2Fsvg%3E'"><div class="gallery-caption">Pieza ${i+1} · Edición Bicentenario</div>`;
                         item.addEventListener('click', () => {
                             this.currentIndex = i;
                             ModalSystem.openLightbox(src);
@@ -1206,9 +1294,19 @@
             });
 
             // Hamburguesa
-            document.getElementById('hamburger').addEventListener('click', () => {
-                const nav = document.querySelector('.nav-links');
-                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.querySelector('.nav-links');
+            hamburger.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+
+            // Ajustar display al redimensionar
+            window.addEventListener('resize', () => {
+                if(window.innerWidth > 768) {
+                    navLinks.style.display = 'flex';
+                } else {
+                    navLinks.style.display = 'none';
+                }
             });
 
             // Inicializar todos los módulos
