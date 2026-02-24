@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CERVEZA BICENTENARIA · cultura e independencia</title>
+    <!-- Sistema tipográfico profesional -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=Oswald:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* ----- VARIABLES Y RESET ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #05070B;
+            --bg-alt: #0D1117;
+            --paper: #F3F5F7;
+            --red: #C8102E;
+            --blue: #1E4E8C;
+            --gold: #D4AF37;
+            --amber: #F2B705;
+            --white: #FFFFFF;
+            --muted: #9AA3AF;
+
+            --font-hero: 'Playfair Display', serif;
+            --font-cinzel: 'Cinzel', serif;
+            --font-inter: 'Inter', sans-serif;
+            --font-oswald: 'Oswald', sans-serif;
+
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--paper);
+            font-family: var(--font-inter);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            letter-spacing: 0.01em;
+            overflow-x: hidden;
+        }
+
+        body.light-mode {
+            --bg: #F3F5F7;
+            --bg-alt: #FFFFFF;
+            --paper: #05070B;
+            --muted: #4B5563;
+        }
+
+        /* Tipografía */
+        h1 {
+            font-family: var(--font-hero);
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-family: var(--font-hero);
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h3 {
+            font-family: var(--font-cinzel);
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .small-caps {
+            font-family: var(--font-cinzel);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .oswald {
+            font-family: var(--font-oswald);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .bg-alt {
+            background-color: var(--bg-alt);
+        }
+
+        .bg-paper {
+            background-color: var(--paper);
+            color: var(--bg);
+        }
+
+        /* Textura sutil */
+        .texture-overlay {
+            position: relative;
+        }
+
+        .texture-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 40%, rgba(212,175,55,0.02) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 80%, rgba(30,78,140,0.02) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        /* Elementos dorados */
+        .gold-separator {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
+            margin: 3rem 0;
+        }
+
+        .gold-line {
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+            margin: 2rem 0;
+        }
+
+        .gold-bottom {
+            border-bottom: 1px solid var(--gold);
+            padding-bottom: 0.5rem;
+        }
+
+        /* Botones */
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 0.75rem 2rem;
+            font-family: var(--font-oswald);
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--bg);
+        }
+
+        .btn-primary {
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-oswald);
+            font-size: 1rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold);
+            color: var(--bg);
+            transform: translateY(-2px);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(5,7,11,0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212,175,55,0.15);
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-family: var(--font-cinzel);
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links a {
+            color: var(--paper);
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 1px solid transparent;
+            padding-bottom: 0.2rem;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+
+        /* Media frames */
+        .media-frame {
+            border: 1px solid var(--gold);
+            padding: 0.8rem;
+            background: var(--bg-alt);
+            box-shadow: 0 20px 30px -20px rgba(0,0,0,0.8);
+        }
+
+        .media-frame img, .media-frame video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .media-frame--hero {
+            padding: 0;
+            border-width: 2px;
+        }
+
+        /* Tarjetas */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            border-left: 2px solid var(--gold);
+            padding: 1.5rem;
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* Galería */
+        /* =========================
+   GALERÍA VERTICAL PREMIUM
+========================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Formato vertical tipo botella */
+.gallery-item {
+    position: relative;
+    aspect-ratio: 3 / 4; /* vertical elegante */
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    background: var(--bg-alt);
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Imagen completa sin cortar */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* NO recorta la botella */
+    object-position: center bottom; /* enfoca botella */
+    padding: 10px;
+    transition: transform 0.6s ease;
+}
+
+/* Hover elegante */
+.gallery-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Caption mejorado */
+.gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(5,7,11,0.95));
+    color: var(--white);
+    padding: 1rem;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+    font-size: 0.85rem;
+    font-family: var(--font-cinzel);
+    letter-spacing: 1px;
+}
+
+.gallery-item:hover .gallery-caption {
+    transform: translateY(0);
+}
+/* =========================
+   FOOTER LIMPIO PREMIUM
+========================= */
+
+.footer {
+    background: var(--bg-alt);
+    padding: 3.5rem 2rem 1.5rem;
+    border-top: 1px solid var(--gold);
+}
+
+.footer-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+/* Logo SIN fondo */
+.footer-logo {
+    height: 75px;
+    display: block;
+}
+
+.footer-text {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Redes */
+.footer-social {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-social a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.footer-social svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--paper);
+    transition: var(--transition);
+}
+
+.footer-social a:hover {
+    background: var(--gold);
+    transform: translateY(-3px);
+}
+
+.footer-social a:hover svg {
+    fill: var(--bg);
+}
+
+/* Parte inferior */
+.footer-bottom {
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(212,175,55,0.2);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.footer-bottom .consumo {
+    color: var(--gold);
+    letter-spacing: 1px;
+}
+
+.product-center-section {
+    background: #8E1F25; /* rojo profundo elegante */
+    padding: 8rem 2rem;
+    position: relative;
+}
+
+.product-center-container {
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 4rem;
+}
+
+/* =========================
+   SECCIÓN CENTRAL ANDINA
+========================= */
+
+.product-center-section {
+    background: linear-gradient(180deg, #9E1F28 0%, #7A141A 100%);
+    padding: 12rem 2rem;
+}
+
+.product-center-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 500px 1fr;
+    align-items: center;
+    gap: 3rem;
+}
+
+/* =========================
+   BOTELLA CENTRO
+========================= */
+
+.product-center-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-center-image img {
+    max-height: 820px;
+    width: auto;
+    display: block;
+    margin: 0 auto;
+    filter: drop-shadow(0 70px 100px rgba(0,0,0,0.7));
+}
+
+/* =========================
+   LADOS
+========================= */
+
+.product-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #F5E7C5;
+}
+
+/* TÍTULOS GRANDES Y PROPORCIONADOS */
+
+.side-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.4rem, 3vw, 3rem);
+    letter-spacing: 4px;
+    margin-bottom: 2.5rem;
+    text-align: center;
+}
+
+/* ESTADÍSTICAS */
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.stat-number {
+    font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* LISTA */
+
+.side-list {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+.side-list li {
+    margin-bottom: 1.2rem;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+}
+        /* Carrusel */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.6s ease;
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 4rem;
+            left: 4rem;
+            right: 4rem;
+            background: linear-gradient(90deg, rgba(5,7,11,0.85), rgba(5,7,11,0.6));
+            padding: 2rem 3rem;
+            border-left: 4px solid var(--gold);
+        }
+
+        .carousel-caption p {
+            font-family: var(--font-cinzel);
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(5,7,11,0.7);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            width: 50px;
+            height: 50px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .carousel-nav:hover {
+            background: var(--gold);
+            color: var(--bg);
+        }
+
+        .carousel-prev { left: 1rem; }
+        .carousel-next { right: 1rem; }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--paper);
+            border: 1px solid var(--gold);
+            cursor: pointer;
+        }
+
+        .indicator.active {
+            background: var(--gold);
+            transform: scale(1.3);
+        }
+
+        /* Modal Lightbox */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5,7,11,0.97);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            position: relative;
+            border: 2px solid var(--gold);
+            background: var(--bg);
+        }
+
+        .modal-content img {
+            max-height: 80vh;
+            max-width: 80vw;
+            object-fit: contain;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -1.5rem;
+            right: -1.5rem;
+            background: var(--red);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(5,7,11,0.8);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            width: 50px;
+            height: 50px;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .modal-prev { left: 1rem; }
+        .modal-next { right: 1rem; }
+
+        /* Stepper */
+        .stepper {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--gold);
+            background: var(--bg-alt);
+        }
+
+        .stepper button {
+            width: 40px;
+            height: 40px;
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .stepper span {
+            padding: 0 1.5rem;
+            font-size: 1.2rem;
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-alt);
+            padding: 4rem 2rem 2rem;
+            border-top: 1px solid var(--gold);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-icons svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--paper);
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover svg {
+            fill: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 { font-size: 4rem; }
+            .gallery-grid { grid-template-columns: repeat(3,1fr); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .gallery-grid { grid-template-columns: repeat(2,1fr); }
+            .carousel-caption p { font-size: 1.4rem; }
+            .carousel-caption { left: 1rem; right: 1rem; padding: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.2rem; }
+            .container { padding: 0 1rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR INSTITUCIONAL -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="BICENTENARIA ETIQUETA 2.png" alt="Logo CERVEZA BICENTENARIA" class="logo-img">
+        </div>
+        <div class="nav-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#historia">Historia</a>
+            <a href="#concepto">Concepto</a>
+            <a href="#botella">Botella</a>
+            <a href="#mision">Misión</a>
+            <a href="#vision">Visión</a>
+            <a href="#galeria">Galería</a>
+            <a href="#precio">Precio</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <div class="nav-actions">
+            <button class="theme-toggle" id="themeToggle">◐</button>
+            <button class="hamburger" id="hamburger">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO HISTÓRICO -->
+        <section id="inicio" style="padding-top: 8rem;" class="texture-overlay">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;">
+                    <div>
+                        <div class="small-caps" style="color: var(--gold); margin-bottom: 1rem;">Ayacucho · cuna de la independencia</div>
+                        <h1>CERVEZA<br>BICENTENARIA</h1>
+                        <p class="oswald" style="font-size: 2rem; color: var(--gold); margin: 1rem 0;">“Tómala con libertad”</p>
+                        <div class="gold-line"></div>
+                        <p style="font-size: 1.2rem;">BICENTENARIA nace para conmemorar 200 años de independencia del Perú, lograda en la Batalla de Ayacucho. No es solo una cerveza. Es un brindis por la libertad, la historia y la amistad.</p>
+                        <p class="oswald" style="color: var(--red); margin-top: 2rem; font-size: 1.2rem;">“Patriotismo que se brinda, no que se recita.”</p>
+                    </div>
+                    <div class="media-frame media-frame--hero">
+                        <img src="aya.jpg" alt="Hero Ayacucho">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="gold-separator"></div>
+
+        <!-- HISTORIA -->
+        <section id="historia" class="bg-alt">
+            <div class="container">
+                <div class="small-caps" style="color: var(--gold);">¿Por qué Bicentenaria?</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2rem;">
+                    <div>
+                        <h2>Ayacucho, 1824</h2>
+                        <p>La independencia del Perú se selló en las pampas de Ayacucho. Allí nació la libertad que hoy brindamos. Nuestra cerveza honra esa gesta con cada sorbo, integrando historia y amistad.</p>
+                        <div class="gold-line"></div>
+                        <p class="small-caps">Público: 18–50 · universitarios · amantes del arte</p>
+                    </div>
+                    <div class="media-frame">
+                        <img src="qu.jpg" alt="Batalla de Ayacucho">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONCEPTO -->
+        <section id="concepto" class="texture-overlay">
+            <div class="container" style="text-align: center;">
+                <span class="small-caps" style="color: var(--gold);">concepto de marca</span>
+                <h2 style="margin: 2rem 0; max-width: 900px; margin-inline: auto;">No es solo una cerveza. Es un brindis por la libertad, la historia y la amistad.</h2>
+                <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 3rem 0;">
+                    <span class="oswald" style="background: rgba(212,175,55,0.1); padding: 0.5rem 2rem; border: 1px solid var(--gold);">SARCÁSTICO</span>
+                    <span class="oswald" style="background: rgba(212,175,55,0.1); padding: 0.5rem 2rem; border: 1px solid var(--gold);">ALEGRE</span>
+                    <span class="oswald" style="background: rgba(212,175,55,0.1); padding: 0.5rem 2rem; border: 1px solid var(--gold);">PATRIÓTICO</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTELLA ARTÍSTICA -->
+        <section class="product-center-section">
+
+    <div class="product-center-container">
+
+        <!-- IZQUIERDA -->
+        <div class="product-side left">
+            <h3 class="side-title">PROPIEDADES</h3>
+
+            <div class="stats">
+                <div>
+                    <span class="stat-number">5.0</span>
+                    <span class="stat-label">ABV</span>
+                </div>
+
+                <div>
+                    <span class="stat-number">20</span>
+                    <span class="stat-label">IBU</span>
+                </div>
+            </div>
+
+            <ul class="side-list">
+                <li>100% malta seleccionada</li>
+                <li>Fermentación controlada</li>
+                <li>Perfil equilibrado</li>
+            </ul>
+        </div>
+
+        <!-- CENTRO (BOTELLA) -->
+        <div class="product-center-image">
+            <img src="bo.png" alt="Botella Bicentenaria">
+        </div>
+
+        <!-- DERECHA -->
+        <div class="product-side right">
+            <h3 class="side-title">INGREDIENTES</h3>
+
+            <ul class="side-list">
+                <li>Agua pura</li>
+                <li>Malta premium</li>
+                <li>Lúpulo seleccionado</li>
+                <li>Levadura natural</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- MISIÓN -->
+        <section id="mision" class="texture-overlay">
+            <div class="container">
+                <div class="small-caps" style="color: var(--gold);">misión</div>
+                <h2 style="max-width: 800px;">Entretener e integrar a los amigos, creando momentos de celebración a través de una cerveza artesanal con identidad histórica y cultural.</h2>
+            </div>
+        </section>
+
+        <!-- VISIÓN -->
+        <section id="vision" class="bg-alt">
+            <div class="container">
+                <div class="small-caps" style="color: var(--gold);">visión</div>
+                <h2 style="max-width: 800px;">Convertirnos en la principal cervecería artesanal que conecta la integración, el entretenimiento y el orgullo histórico peruano.</h2>
+            </div>
+        </section>
+
+        <!-- GALERÍA -->
+        <section id="galeria" class="texture-overlay">
+            <div class="container">
+                <div class="small-caps" style="color: var(--gold);">galería · 10 piezas</div>
+                <div class="gallery-grid" id="galleryGrid"></div>
+            </div>
+        </section>
+
+        <!-- CARRUSEL HISTÓRICO -->
+        <section class="bg-alt" style="padding: 0;">
+            <div class="carousel-container" id="carouselContainer">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide">
+                        <img src="https://images.pexels.com/photos/14559395/pexels-photo-14559395.jpeg" alt="1824">
+                        <div class="carousel-caption"><p>"Ayacucho: la libertad se ganó con coraje"</p></div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.pexels.com/photos/27392066/pexels-photo-27392066.jpeg" alt="Sucre">
+                        <div class="carousel-caption"><p>"-------"</p></div>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.pexels.com/photos/5537785/pexels-photo-5537785.jpeg" alt="Brindis">
+                        <div class="carousel-caption"><p>"200 años de historia compartida"</p></div>
+                    </div>
+                </div>
+                <button class="carousel-nav carousel-prev" id="carouselPrev">‹</button>
+                <button class="carousel-nav carousel-next" id="carouselNext">›</button>
+                <div class="carousel-indicators" id="carouselIndicators"></div>
+            </div>
+        </section>
+
+        <!-- PRECIO + RESERVA -->
+        <section id="precio" class="texture-overlay">
+            <div class="container" style="text-align: center;">
+                <div class="small-caps" style="color: var(--gold);">el brindis final</div>
+                <h1 style="font-size: 6rem; color: var(--red); margin: 1rem 0;">S/ 15.00</h1>
+                <p class="oswald" style="color: var(--gold); font-size: 1.2rem;">Artesanal–cultural, accesible con valor simbólico</p>
+                <div style="margin: 3rem 0;">
+                    <div class="stepper" id="stepper">
+                        <button id="decrement">−</button>
+                        <span id="quantity">1</span>
+                        <button id="increment">+</button>
+                    </div>
+                    <p style="margin-top: 2rem; font-size: 2rem;">Total: S/<span id="total">15.00</span></p>
+                    <button class="btn-primary" id="reserveBtn" style="margin-top: 2rem;">RESERVAR ( +18 )</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER INSTITUCIONAL -->
+    <footer id="contacto" class="footer">
+    <div class="container footer-wrapper">
+
+        <!-- Logo -->
+        <div class="footer-brand">
+            <img src="BICENTENARIA ETIQUETA 2.png" alt="Logo BICENTENARIA" class="footer-logo">
+            <p class="footer-text">
+                Cerveza artesanal inspirada en la Batalla de Ayacucho.
+            </p>
+        </div>
+
+        <!-- Redes -->
+        <div class="footer-social">
+            <a href="https://instagram.com/bicentenaria" target="_blank" aria-label="Instagram">
+                <svg viewBox="0 0 24 24">
+                    <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5.3A4.7 4.7 0 1112 17a4.7 4.7 0 010-9.7zm0 7.7a3 3 0 100-6 3 3 0 000 6zm4.8-8.8a1.1 1.1 0 110-2.2 1.1 1.1 0 010 2.2z"/>
+                </svg>
+            </a>
+
+            <a href="https://facebook.com/bicentenaria" target="_blank" aria-label="Facebook">
+                <svg viewBox="0 0 24 24">
+                    <path d="M13.5 22v-9h3l.5-3h-3.5V8.5c0-.9.3-1.5 1.7-1.5H17V4.2c-.3 0-1.3-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.6V10H7v3h3v9h3.5z"/>
+                </svg>
+            </a>
+
+            <a href="https://tiktok.com/@bicentenaria" target="_blank" aria-label="TikTok">
+                <svg viewBox="0 0 24 24">
+                    <path d="M16 3a5 5 0 002 3v3a8 8 0 01-5-2v6.5a4.5 4.5 0 11-4-4.5v3a1.5 1.5 0 101 1.5V3h6z"/>
+                </svg>
+            </a>
+
+            <a href="https://youtube.com/bicentenaria" target="_blank" aria-label="YouTube">
+                <svg viewBox="0 0 24 24">
+                    <path d="M21.5 7.2a2.5 2.5 0 00-1.7-1.8C18 5 12 5 12 5s-6 0-7.8.4A2.5 2.5 0 002.5 7.2 26 26 0 002 12a26 26 0 00.5 4.8 2.5 2.5 0 001.7 1.8C6 19 12 19 12 19s6 0 7.8-.4a2.5 2.5 0 001.7-1.8A26 26 0 0022 12a26 26 0 00-.5-4.8zM10 15V9l5 3-5 3z"/>
+                </svg>
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p class="consumo">Consumo responsable 18+</p>
+        <p>© 2024 Cerveza BICENTENARIA · Ayacucho, Perú</p>
+    </div>
+</footer>
+
+    <!-- MODALES -->
+    <div class="modal-overlay" id="lightboxModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeLightbox">&times;</button>
+            <button class="modal-nav modal-prev" id="lightboxPrev">‹</button>
+            <img id="lightboxImage" src="" alt="">
+            <button class="modal-nav modal-next" id="lightboxNext">›</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="reserveModal">
+        <div class="modal-content" style="padding: 2rem; max-width: 400px;">
+            <h3 style="color: var(--gold);">Confirmar reserva</h3>
+            <p style="margin: 1rem 0;">Debes ser mayor de 18 años.</p>
+            <form id="reserveForm">
+                <input type="checkbox" id="ageConfirm" required> <label for="ageConfirm">Soy mayor de 18 años</label><br><br>
+                <button type="submit" class="btn-primary">CONFIRMAR</button>
+            </form>
+            <button class="modal-close" style="top: 0.5rem; right: 0.5rem;">&times;</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // MÓDULOS PROFESIONALES
+
+            const NavigationModule = {
+                init() {
+                    document.querySelectorAll('.nav-links a, .btn-primary[href^="#"]').forEach(link => {
+                        link.addEventListener('click', (e) => {
+                            if(link.getAttribute('href')?.startsWith('#')) {
+                                e.preventDefault();
+                                const target = document.querySelector(link.getAttribute('href'));
+                                if(target) target.scrollIntoView({behavior: 'smooth'});
+                            }
+                        });
+                    });
+                }
+            };
+
+            const ScrollRevealModule = {
+                init() {
+                    const sections = document.querySelectorAll('section');
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if(entry.isIntersecting) {
+                                entry.target.style.opacity = '1';
+                                entry.target.style.transform = 'translateY(0)';
+                            }
+                        });
+                    }, {threshold: 0.15});
+                    sections.forEach(section => {
+                        section.style.opacity = '0';
+                        section.style.transform = 'translateY(30px)';
+                        section.style.transition = 'opacity 0.8s, transform 0.8s';
+                        observer.observe(section);
+                    });
+                }
+            };
+
+            const GalleryLightbox = {
+                images: [
+                    'image.jpg',
+                    'image.jpg',
+                    'image.jpg',
+                    'image.jpg',
+                    'image.jpg',
+                    'image.jpg',
+                    'image.jpg',
+                    'image.jpg',
+                    'image.jpg',
+                    'image.jpg'
+                ],
+                currentIndex: 0,
+                init() {
+                    const grid = document.getElementById('galleryGrid');
+                    this.images.forEach((src, i) => {
+                        const item = document.createElement('div');
+                        item.className = 'gallery-item';
+                        item.innerHTML = `<img src="${src}" alt="Galería ${i+1}"><div class="gallery-caption">Pieza ${i+1} · Edición Bicentenario</div>`;
+                        item.addEventListener('click', () => {
+                            this.currentIndex = i;
+                            ModalSystem.openLightbox(src);
+                        });
+                        grid.appendChild(item);
+                    });
+                }
+            };
+
+            const ModalSystem = {
+                lightboxModal: document.getElementById('lightboxModal'),
+                reserveModal: document.getElementById('reserveModal'),
+                lightboxImg: document.getElementById('lightboxImage'),
+                init() {
+                    document.getElementById('closeLightbox').addEventListener('click', () => this.closeAll());
+                    document.getElementById('lightboxPrev').addEventListener('click', () => this.navigate(-1));
+                    document.getElementById('lightboxNext').addEventListener('click', () => this.navigate(1));
+                    document.getElementById('reserveBtn').addEventListener('click', () => this.openReserve());
+                    document.querySelectorAll('.modal-close').forEach(btn => {
+                        btn.addEventListener('click', () => this.closeAll());
+                    });
+                    window.addEventListener('keydown', (e) => {
+                        if(e.key === 'Escape') this.closeAll();
+                        if(e.key === 'ArrowLeft' && this.lightboxModal.classList.contains('active')) this.navigate(-1);
+                        if(e.key === 'ArrowRight' && this.lightboxModal.classList.contains('active')) this.navigate(1);
+                    });
+                },
+                openLightbox(src) {
+                    this.lightboxImg.src = src;
+                    this.lightboxModal.classList.add('active');
+                },
+                openReserve() {
+                    this.reserveModal.classList.add('active');
+                },
+                closeAll() {
+                    this.lightboxModal.classList.remove('active');
+                    this.reserveModal.classList.remove('active');
+                },
+                navigate(dir) {
+                    GalleryLightbox.currentIndex = (GalleryLightbox.currentIndex + dir + GalleryLightbox.images.length) % GalleryLightbox.images.length;
+                    this.lightboxImg.src = GalleryLightbox.images[GalleryLightbox.currentIndex];
+                }
+            };
+
+            const CarouselEngine = {
+                track: document.getElementById('carouselTrack'),
+                slides: document.querySelectorAll('.carousel-slide'),
+                prev: document.getElementById('carouselPrev'),
+                next: document.getElementById('carouselNext'),
+                indicators: document.getElementById('carouselIndicators'),
+                current: 0,
+                interval: null,
+                init() {
+                    if(!this.track) return;
+                    this.slides.forEach((_, i) => {
+                        const dot = document.createElement('span');
+                        dot.className = 'indicator' + (i === 0 ? ' active' : '');
+                        dot.addEventListener('click', () => this.goTo(i));
+                        this.indicators.appendChild(dot);
+                    });
+                    this.prev.addEventListener('click', () => this.prevSlide());
+                    this.next.addEventListener('click', () => this.nextSlide());
+                    this.startAutoplay();
+                    this.track.addEventListener('mouseenter', () => this.stopAutoplay());
+                    this.track.addEventListener('mouseleave', () => this.startAutoplay());
+                },
+                update() {
+                    this.track.style.transform = `translateX(-${this.current * 100}%)`;
+                    document.querySelectorAll('.indicator').forEach((dot, i) => {
+                        dot.classList.toggle('active', i === this.current);
+                    });
+                },
+                nextSlide() { this.current = (this.current + 1) % this.slides.length; this.update(); },
+                prevSlide() { this.current = (this.current - 1 + this.slides.length) % this.slides.length; this.update(); },
+                goTo(index) { this.current = index; this.update(); },
+                startAutoplay() { this.interval = setInterval(() => this.nextSlide(), 5000); },
+                stopAutoplay() { clearInterval(this.interval); }
+            };
+
+            const PriceEngine = {
+                quantity: 1,
+                price: 15.00,
+                init() {
+                    document.getElementById('increment').addEventListener('click', () => {
+                        this.quantity++;
+                        this.update();
+                    });
+                    document.getElementById('decrement').addEventListener('click', () => {
+                        if(this.quantity > 1) this.quantity--;
+                        this.update();
+                    });
+                },
+                update() {
+                    document.getElementById('quantity').textContent = this.quantity;
+                    document.getElementById('total').textContent = (this.price * this.quantity).toFixed(2);
+                }
+            };
+
+            const ThemeEngine = {
+                init() {
+                    const toggle = document.getElementById('themeToggle');
+                    toggle.addEventListener('click', () => {
+                        document.body.classList.toggle('light-mode');
+                        localStorage.setItem('theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+                    });
+                    if(localStorage.getItem('theme') === 'light') document.body.classList.add('light-mode');
+                }
+            };
+
+            // Reserva form + validación
+            document.getElementById('reserveForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                if(document.getElementById('ageConfirm').checked) {
+                    alert('Reserva confirmada. ¡Salud, libertad!');
+                    ModalSystem.closeAll();
+                }
+            });
+
+            // Hamburguesa
+            document.getElementById('hamburger').addEventListener('click', () => {
+                const nav = document.querySelector('.nav-links');
+                nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+
+            // Inicializar todos los módulos
+            NavigationModule.init();
+            ScrollRevealModule.init();
+            GalleryLightbox.init();
+            ModalSystem.init();
+            CarouselEngine.init();
+            PriceEngine.init();
+            ThemeEngine.init();
+        })();
+    </script>
+</body>
+</html>
